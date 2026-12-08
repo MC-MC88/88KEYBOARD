@@ -40,4 +40,4 @@ If this ever changes, we will say so clearly here and in the [Changelog](CHANGEL
 
 ## Questions
 
-Write to **[ADD CONTACT EMAIL]** or see [SUPPORT.md](SUPPORT.md).
+Write to **[mohamed005cheikh@gmail.com]** or see [SUPPORT.md](SUPPORT.md).
