@@ -11,5 +11,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          gh run list -R "$REPO" -L 500 --status completed --json databaseId -q '.[3:][].databaseId' |
+          gh run list -R "$REPO" -L 500 --status completed --json databaseId -q '.[].databaseId' |
           while read -r id; do gh run delete "$id" -R "$REPO"; done
