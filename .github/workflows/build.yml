@@ -8,6 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o keyboard.zip -d src
+      - run: |
+          mkdir -p src/app/src/main/assets
+          for l in en fr es ar; do
+            curl -fL --retry 3 -o src/app/src/main/assets/$l.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/$l/${l}_50k.txt
+          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
