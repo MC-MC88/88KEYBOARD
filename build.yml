@@ -1,0 +1,27 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o keyboard.zip -d src
+      - run: |
+          mkdir -p src/app/src/main/assets
+          for l in en fr es ar; do
+            curl -fL --retry 3 -o src/app/src/main/assets/$l.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/$l/${l}_50k.txt
+          done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - run: gradle -p src assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MC88-Keyboard
+          path: src/app/build/outputs/apk/debug/*.apk
