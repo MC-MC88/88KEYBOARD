@@ -16,11 +16,6 @@ import android.widget.*;
 import java.io.*;
 import java.util.Locale;
 
-/**
- * KEYBOARD88 setup screen.
- * Built with plain views (no libraries). Every preference key is shared with Keys.java,
- * so anything changed here is applied by the keyboard the next time it opens.
- */
 public class Setup extends Activity {
     private static final int CREAM = 0xFFF6F4EF, AMBER = 0xFFE0A100;
 
@@ -50,8 +45,6 @@ public class Setup extends Activity {
         super.onWindowFocusChanged(focus);
         if (focus && setupBox != null) renderSetup();
     }
-
-    // ------------------------------------------------------------------ page
 
     private void render() {
         final int y = scroll.getScrollY();
@@ -214,8 +207,6 @@ public class Setup extends Activity {
         page.addView(h, new LinearLayout.LayoutParams(-1, -2));
     }
 
-    // ----------------------------------------------------------------- setup
-
     private void renderSetup() {
         setupBox.removeAllViews();
         InputMethodManager m = getSystemService(InputMethodManager.class);
@@ -304,8 +295,6 @@ public class Setup extends Activity {
         c.addView(test, mp(0, 14, 0, 0));
     }
 
-    // -------------------------------------------------------------- profiles
-
     private void profiles() {
         LinearLayout c = card();
         int scale = p.getInt("scale", 100), font = p.getInt("font", 24), gap = p.getInt("gap", 3);
@@ -344,8 +333,6 @@ public class Setup extends Activity {
             row.addView(cell, cl);
         }
     }
-
-    // --------------------------------------------------------------- preview
 
     private void preview() {
         LinearLayout c = card();
@@ -386,8 +373,7 @@ public class Setup extends Activity {
         c.addView(acts, mp(0, 14, 0, 0));
     }
 
-    /** Mirrors Keys.java sizing (scaled to the card width) so what you see is what you get. */
-    private void renderPreview() {
+        private void renderPreview() {
         previewBox.removeAllViews();
         int scale = p.getInt("scale", 100);
         int screen = getResources().getConfiguration().screenWidthDp;
@@ -453,8 +439,6 @@ public class Setup extends Activity {
             bottom.addView(v, kl);
         }
     }
-
-    // ------------------------------------------------------------ components
 
     private void slider(LinearLayout parent, String name, String key, int min, int max, int def, int step, String unit) {
         LinearLayout head = new LinearLayout(this);
@@ -636,8 +620,6 @@ public class Setup extends Activity {
             Toast.makeText(this, L("Impossible d'ouvrir l'image", "Could not open the image", "تعذّر فتح الصورة"), Toast.LENGTH_SHORT).show();
         }
     }
-
-    // --------------------------------------------------------------- helpers
 
     private TextView btn(String s, boolean primary, Runnable r) {
         TextView b = tv(s, 17, primary ? t[4] : t[2], 1);

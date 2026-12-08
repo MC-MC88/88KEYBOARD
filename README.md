@@ -1,56 +1,151 @@
 <div align="center">
 
-# KEYBOARD88
+<img src="docs/assets/banner.svg" alt="KEYBOARD88" width="100%">
 
-**Big, clear and private.** An Android keyboard you can reshape until it fits your hands and your eyes.
+<img src="docs/assets/tagline.svg" alt="Big keys for big fingers. Clear letters for tired eyes. Simple for everyone. Private by design." width="70%">
 
-No ads · No internet permission · Everything stays on your phone
+<br>
+
+![Free](https://img.shields.io/badge/price-free-E0A100?style=for-the-badge&labelColor=111111)
+![No ads](https://img.shields.io/badge/ads-none-E0A100?style=for-the-badge&labelColor=111111)
+![Offline](https://img.shields.io/badge/internet-not%20needed-E0A100?style=for-the-badge&labelColor=111111)
+![Android](https://img.shields.io/badge/android-8.0%2B-E0A100?style=for-the-badge&labelColor=111111)
 
 </div>
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%">
 
-## Why it exists
+## Meet KEYBOARD88
 
-Some people have big fingers. Some can't see small letters well. Some just aren't comfortable with technology.
-KEYBOARD88 lets every user bend the keyboard to their own needs instead of the other way around.
+A free keyboard for your phone, built around one simple idea: **the keyboard should adapt to you, not the other way around.**
 
-## Features
+Some people have big fingers. Some can't see small letters well. Some just don't feel comfortable with technology. KEYBOARD88 lets every person make typing easy, comfortable and personal, in a few taps.
 
-- **Quick profiles** – Standard, Compact, Big hands, Low vision (one tap)
-- **Live preview** – see key size, spacing, shape and colors change instantly
-- **Move your keys** – tap two keys to swap them, long-press to hide one
-- **Size controls** – key height, letter size and spacing, with big `−` / `+` buttons for easy adjusting
-- **6 color themes** including a high-contrast one, plus your own background photo
-- **4 typing languages** – Français, English, Español, العربية (with harakat)
-- **Setup screen in 3 languages** – FR / EN / عربي (full RTL support)
-- Layouts: Alphabet, AZERTY, QWERTY · optional separate accent keys
-- Word suggestions that learn locally, clipboard button, sound and vibration options
+No ads. No accounts. No tracking. Nothing ever leaves your phone.
 
-## Install
+<img src="docs/assets/divider.svg" alt="" width="100%">
 
-1. Download the APK from the latest **Actions** run (artifact `KEYBOARD88`).
-2. Install it, open **KEYBOARD88** and follow the two setup steps.
+## Make it yours
 
-## Build
+<div align="center">
+<img src="docs/assets/sizes-demo.svg" alt="The keyboard changing size from compact to big hands to low vision" width="85%">
+</div>
 
-The project builds with GitHub Actions (Java 17, Gradle 8.7, AGP 8.5.2):
+Pick a ready-made profile with one tap, or fine-tune everything yourself and watch a live preview react instantly.
 
-1. Upload `keyboard.zip` to the repository root.
-2. Run **Actions → Unpack and Build**.
-3. Download the `KEYBOARD88` artifact.
-
-Local build: `gradle assembleDebug`
-
-## Project layout
-
-| Path | Purpose |
+| Profile | Made for |
 | --- | --- |
-| `app/src/main/java/com/mc88/keyboard/Setup.java` | Setup screen (live preview, profiles, settings) |
-| `app/src/main/java/com/mc88/keyboard/Keys.java` | The keyboard itself |
-| `app/src/main/java/com/mc88/keyboard/Config.java` | Shared settings, layouts, themes |
-| `app/src/main/res/drawable/logo_fg.xml` | Logo (adaptive icon foreground) |
+| 🙂 **Standard** | Balanced and familiar |
+| 🤏 **Compact** | Small, light, one-handed typing |
+| 🖐️ **Big hands** | Large, well-spaced keys that are hard to miss |
+| 👓 **Low vision** | Biggest letters with a high-contrast look |
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%">
 
-Copyright (c) 2026 MC88. All rights reserved.
+## Move your keys
+
+<div align="center">
+<img src="docs/assets/swap-demo.svg" alt="Two keys swapping places" width="85%">
+</div>
+
+Your keyboard, your order. Swap any two keys to put letters where your fingers expect them, and hide the keys you never use.
+
+<img src="docs/assets/divider.svg" alt="" width="100%">
+
+## Everything inside
+
+| | |
+| --- | --- |
+| 📏 **Size** | Key height, letter size and the space between keys, with big **+** and **−** buttons |
+| 🎨 **Looks** | 6 color themes including high contrast, 3 key shapes, and your own background photo |
+| 🌍 **Typing languages** | Français, English, Español and العربية, with full Arabic vowel marks |
+| 🗣️ **Setup screen** | Available in Français, English and العربية, including right-to-left reading |
+| ⌨️ **Layouts** | Alphabet, AZERTY and QWERTY, with accents as a panel or as their own keys |
+| 💡 **Suggestions** | Word suggestions that learn your words, only on your phone |
+| 📋 **Paste button** | Quick access to what you copied |
+| 🔊 **Feedback** | Click sound, beep or silence, and vibration you can switch off |
+
+<img src="docs/assets/divider.svg" alt="" width="100%">
+
+## Get started in two minutes
+
+1. **Install** the app on your Android phone.
+2. **Open KEYBOARD88** and tap **Open settings**, then switch the keyboard on.
+3. Tap **Choose keyboard** and select KEYBOARD88.
+4. Type in the **Try it out** box, then personalize everything until it feels right.
+
+Need a deeper walkthrough? Read the [User Guide](docs/USER_GUIDE.md).
+
+## Our promise
+
+- **Free**, with no hidden costs
+- **No ads**, ever
+- **No internet needed**: the app does not even ask for that permission
+- **Private**: your settings, photo and learned words stay on your phone
+- **Careful with passwords**: no suggestions and no learning in password fields
+
+Read the full [Privacy](PRIVACY.md) page.
+
+## Questions
+
+<details>
+<summary><b>Is it really free?</b></summary>
+
+Yes. Free to use, with no ads.
+</details>
+
+<details>
+<summary><b>Does it need internet?</b></summary>
+
+No. KEYBOARD88 works fully offline and does not ask for internet access.
+</details>
+
+<details>
+<summary><b>Can it see what I type?</b></summary>
+
+What you type goes only into the app you are typing in. KEYBOARD88 has no way to send anything out of your phone. See [Privacy](PRIVACY.md).
+</details>
+
+<details>
+<summary><b>My keys are too small (or too big). What do I do?</b></summary>
+
+Open KEYBOARD88, choose a profile such as **Big hands** or **Low vision**, then adjust the sliders. The preview shows the result immediately.
+</details>
+
+<details>
+<summary><b>How do I go back to my old keyboard?</b></summary>
+
+On most phones, tap the small keyboard icon that appears near the bottom corner while typing, and pick the keyboard you want.
+</details>
+
+<details>
+<summary><b>Can I use my own photo as the keyboard background?</b></summary>
+
+Yes. The photo is copied to your phone only and can be removed any time.
+</details>
+
+## Ideas on the table
+
+These are ideas we like, not promises:
+
+- Keyboard buttons translated into every supported language
+- Resizing individual keys
+- More languages and more themes
+
+Have an idea? Tell us. See [Contributing](CONTRIBUTING.md).
+
+## Join in
+
+Everyone is welcome to help: testing, translating, sharing ideas or reporting problems. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and please read our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Found something security-related? See [SECURITY.md](SECURITY.md).
+
+More: [Changelog](CHANGELOG.md) · [Support](SUPPORT.md) · [Privacy](PRIVACY.md)
+
+## License
+
+See the [LICENSE](LICENSE) file.
+
+<br>
+
+<img src="docs/assets/footer.svg" alt="Made with care for everyone who types. KEYBOARD88 by MC88" width="100%">
