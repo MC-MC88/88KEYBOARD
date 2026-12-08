@@ -1,0 +1,8 @@
+plugins { id "com.android.application" version "8.5.2" }
+android {
+    namespace "com.mc88.keyboard"
+    compileSdk 34
+    defaultConfig { applicationId "com.mc88.keyboard"; minSdk 26; targetSdk 34; versionCode 7; versionName "7.0" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs { debug { storeFile file("sanad.p12"); storePassword "android123"; keyAlias "sanad"; keyPassword "android123"; storeType "pkcs12" } }
+}

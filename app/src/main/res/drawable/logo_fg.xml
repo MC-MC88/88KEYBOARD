@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KEYBOARD88 mark: a keycap whose legend is "88", with an amber cursor bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.9" android:scaleY="0.9">
+        <!-- keycap side (depth) -->
+        <path
+            android:fillColor="#A8A294"
+            android:pathData="M37,30h34q13,0 13,13v28q0,13 -13,13h-34q-13,0 -13,-13v-28q0,-13 13,-13z" />
+        <!-- keycap top -->
+        <path
+            android:fillColor="#F6F4EF"
+            android:pathData="M37,24h34q13,0 13,13v26q0,13 -13,13h-34q-13,0 -13,-13v-26q0,-13 13,-13z" />
+        <!-- dished face -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M39,30h30q8,0 8,8v24q0,8 -8,8h-30q-8,0 -8,-8v-24q0,-8 8,-8z" />
+        <!-- first 8 -->
+        <path
+            android:strokeColor="#111111"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:pathData="M40,42a5,5 0 1,0 10,0a5,5 0 1,0 -10,0M38.8,53.2a6.2,6.2 0 1,0 12.4,0a6.2,6.2 0 1,0 -12.4,0" />
+        <!-- second 8 -->
+        <path
+            android:strokeColor="#111111"
+            android:strokeWidth="3.4"
+            android:strokeLineCap="round"
+            android:pathData="M58,42a5,5 0 1,0 10,0a5,5 0 1,0 -10,0M56.8,53.2a6.2,6.2 0 1,0 12.4,0a6.2,6.2 0 1,0 -12.4,0" />
+        <!-- cursor bar -->
+        <path
+            android:strokeColor="#E0A100"
+            android:strokeWidth="3.6"
+            android:strokeLineCap="round"
+            android:pathData="M43,65h22" />
+    </group>
+</vector>
