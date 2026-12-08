@@ -1,10 +1,10 @@
-name: Unpack and Build
+name: Release
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +26,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: KEYBOARD88
-          path: app/build/outputs/apk/debug/*.apk
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" && test -n "$KEY_PASSWORD"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/key.p12"
+          KEYSTORE_FILE="$RUNNER_TEMP/key.p12" gradle assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk KEYBOARD88.apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
+          gh release create "v$VERSION" KEYBOARD88.apk --target "$(git rev-parse HEAD)" --title "KEYBOARD88 $VERSION" --notes-file docs/RELEASE_NOTES.md --latest
