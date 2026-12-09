@@ -10,6 +10,7 @@ final class Config {
     static final String[] LANGS = {"Français", "English", "Español", "العربية"};
     static final String[] LAYOUTS = {"Alphabétique", "AZERTY", "QWERTY"};
     static final String[] ACCENTS = {"éèêàâùûîôçëï", "", "ñáéíóúü¿¡", ""};
+    static final String[] GROUPS = {"éèêë\nàâæ\nùûü\nîï\nôœç", "", "áéíóúü\nñ¿¡", ""};
     static final String HARAKAT = "\u064E\u064B\u064F\u064C\u0650\u064D\u0652\u0651";
     static final String[] WORDS = {"bonjour bonsoir merci comment bien très famille maison demain aujourd'hui oui médecin bisous", "hello how are you thank good morning night love family please today tomorrow yes", "hola cómo estás gracias buenos días noches bien familia casa mañana hoy", "السلام عليكم كيف حالك الحمد لله شكرا صباح الخير مساء إن شاء اليوم غدا"};
     static final String[] SYMBOLS = {"1234567\n890.,?!\n@#&-+()\n'\":;/_*", "$€£%=<>\n[]{}\\|~\n^°•«»§…\n؟،؛"};

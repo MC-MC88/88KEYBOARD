@@ -25,6 +25,14 @@ public class Keys extends InputMethodService {
 
     private ToneGenerator tone;
     private Cover photo;
+    private float tall = 1;
+    private final Runnable later = this::suggest;
+    private final Runnable repeat = new Runnable() {
+        @Override public void run() {
+            erase();
+            handler.postDelayed(this, 55);
+        }
+    };
 
     @Override public View onCreateInputView() {
         p = getSharedPreferences("k", MODE_PRIVATE);
@@ -77,6 +85,7 @@ public class Keys extends InputMethodService {
         root.setPadding(dp(3), dp(4), dp(3), dp(8));
         boolean abc = mode.equals("abc");
         suggestions = null;
+        tall = 1;
         if (abc && p.getBoolean("suggest", true) && !secret()) {
             suggestions = row(false);
             suggest();
@@ -90,7 +99,7 @@ public class Keys extends InputMethodService {
                 String label = s.replace('\n', ' ');
                 key(row(false), label.length() > 28 ? label.substring(0, 28) + "…" : label, 1, false, () -> type(s));
             }
-        } else if (mode.equals("accents")) grid(accents, 6, false);
+        } else if (mode.equals("accents")) for (String group : Config.GROUPS[lang].split("\n")) grid(group, 6, false);
         else if (mode.equals("harakat")) grid(Config.HARAKAT, 4, true);
         else if (abc) {
             String rows = Config.letters(this, lang);
@@ -100,31 +109,95 @@ public class Keys extends InputMethodService {
             if (separate && !accents.isEmpty()) grid(accents, Math.max(width, 7), false);
         } else for (String line : Config.SYMBOLS[mode.equals("sym0") ? 0 : 1].split("\n")) grid(line, 7, false);
 
-        LinearLayout tools = row(false);
-        key(tools, abc ? "?123" : "ABC", 1, false, () -> show(abc ? "sym0" : "abc"));
-        if (mode.startsWith("sym")) key(tools, mode.equals("sym0") ? "1/2" : "2/2", 1, false, () -> show(mode.equals("sym0") ? "sym1" : "sym0"));
-        if (lang == 3) key(tools, "ـَـّ", 1, false, () -> show("harakat"));
-        else if (!separate && !accents.isEmpty()) key(tools, "éñ…", 1, false, () -> show("accents"));
-        if (p.getBoolean("clip", true)) key(tools, "Coller", 1, false, () -> show("clip"));
-        if (p.getBoolean("gear", true)) key(tools, "Réglages", 1, false, () -> startActivity(new Intent(this, Setup.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        tall = p.getInt("fk_h", 100) / 100f;
+        List<String> order = Bottom.order(p);
+        int split = order.indexOf("|");
+        for (int part = 0; part < 2; part++) {
+            LinearLayout r = row(false);
+            for (String id : part == 0 ? order.subList(0, split) : order.subList(split + 1, order.size())) special(r, id, abc, separate, accents);
+            if (part == 0 && p.getBoolean("clip", true)) key(r, "Coller", 1, false, () -> show("clip"));
+            if (part == 0 && p.getBoolean("gear", true)) key(r, "Réglages", 1, false, () -> startActivity(new Intent(this, Setup.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+            if (r.getChildCount() == 0) root.removeView(r);
+        }
+    }
 
-        LinearLayout b = row(false);
-        if (lang != 3) key(b, shift ? "⬆ MAJ" : "⇧ Maj", 1.8f, shift, () -> { shift = !shift; draw(); });
-        key(b, "🌐", 1.1f, false, () -> { nextLang(); shift = false; show("abc"); });
-        key(b, Config.LANGS[lang], 2.8f, false, () -> { remember(word()); type(" "); });
-        key(b, ".", 0.9f, false, () -> type("."));
-        View del = key(b, "⌫", 1.4f, true, () -> { sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL); handler.post(this::suggest); });
-        del.setOnLongClickListener(v -> {
-            handler.post(new Runnable() {
-                @Override public void run() {
-                    if (!v.isPressed()) return;
-                    sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
-                    handler.postDelayed(this, 120);
-                }
-            });
+    private void special(LinearLayout r, String id, boolean abc, boolean separate, String accents) {
+        float w = Bottom.weight(p, id);
+        View v = null;
+        if (id.equals("sym")) {
+            v = key(r, abc ? "?123" : "ABC", w, false, () -> show(abc ? "sym0" : "abc"));
+        } else if (id.equals("acc")) {
+            if (lang == 3) v = key(r, "ـَـّ", w, false, () -> show("harakat"));
+            else if (!separate && !accents.isEmpty()) v = key(r, "éñ…", w, false, () -> show("accents"));
+        } else if (id.equals("shift")) {
+            if (lang != 3) v = key(r, shift ? "⬆ MAJ" : "⇧ Maj", w, shift, () -> { shift = !shift; draw(); });
+        } else if (id.equals("lang")) {
+            v = key(r, "🌐", w, false, () -> { nextLang(); shift = false; show("abc"); });
+        } else if (id.equals("space")) {
+            Runnable space = () -> { remember(word()); type(" "); };
+            v = key(r, Bottom.SPACE[lang], w, false, space);
+            instant(v, space);
+        } else if (id.equals("dot")) {
+            v = key(r, ".", w, false, () -> type("."));
+            instant(v, () -> type("."));
+        } else if (id.equals("del")) {
+            v = key(r, "⌫", w, true, this::erase);
+            eraser(v);
+        } else if (id.equals("enter")) {
+            v = key(r, "⏎", w, true, () -> sendKeyChar('\n'));
+        }
+        if (v != null) Bottom.decorate(this, (TextView) v, id);
+        if (id.equals("sym") && mode.startsWith("sym")) key(r, mode.equals("sym0") ? "1/2" : "2/2", 1, false, () -> show(mode.equals("sym0") ? "sym1" : "sym0"));
+    }
+
+    private boolean fast() { return p.getBoolean("fast", false); }
+
+    private void erase() {
+        sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+        handler.removeCallbacks(later);
+        handler.postDelayed(later, fast() ? 150 : 0);
+    }
+
+    private void instant(View v, Runnable action) {
+        if (!fast()) return;
+        v.setOnTouchListener((x, e) -> {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                x.setAlpha(0.6f);
+                feedback();
+                action.run();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) x.setAlpha(1);
             return true;
         });
-        key(b, "⏎", 1.4f, true, () -> sendKeyChar('\n'));
+    }
+
+    private void eraser(View v) {
+        if (!fast()) {
+            v.setOnLongClickListener(x -> {
+                handler.post(new Runnable() {
+                    @Override public void run() {
+                        if (!x.isPressed()) return;
+                        erase();
+                        handler.postDelayed(this, 120);
+                    }
+                });
+                return true;
+            });
+            return;
+        }
+        v.setOnTouchListener((x, e) -> {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                x.setAlpha(0.6f);
+                feedback();
+                erase();
+                handler.postDelayed(repeat, 300);
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                x.setAlpha(1);
+                handler.removeCallbacks(repeat);
+            }
+            return true;
+        });
     }
 
     private void grid(String line, int width, boolean rtl) {
@@ -139,8 +212,8 @@ public class Keys extends InputMethodService {
             r.setGravity(Gravity.CENTER_HORIZONTAL);
             r.setWeightSum(width);
             for (String raw : list.subList(i, Math.min(i + width, list.size()))) {
-                String s = shift && mode.equals("abc") ? raw.toUpperCase(Locale.ROOT) : raw;
-                key(r, mode.equals("harakat") ? "ـ" + s : s, 1, false, () -> type(s));
+                String s = shift && (mode.equals("abc") || mode.equals("accents")) ? raw.toUpperCase(Locale.ROOT) : raw;
+                instant(key(r, mode.equals("harakat") ? "ـ" + s : s, 1, false, () -> type(s)), () -> type(s));
             }
         }
     }
@@ -190,7 +263,8 @@ public class Keys extends InputMethodService {
 
     private void type(String s) {
         if (getCurrentInputConnection() != null) getCurrentInputConnection().commitText(s, 1);
-        handler.post(this::suggest);
+        handler.removeCallbacks(later);
+        handler.postDelayed(later, fast() ? 150 : 0);
     }
 
     private void readClip() {
@@ -217,7 +291,7 @@ public class Keys extends InputMethodService {
         v.setTextSize((label.codePointCount(0, label.length()) > 2 ? 15 : p.getInt("font", 24)) * Math.min(scale, 110) / 100f);
         v.setOnClickListener(x -> { feedback(); action.run(); });
         if (photo != null) v.getBackground().setAlpha(215);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp((r == suggestions ? 42 : 52) * scale / 100), weight);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Math.round(dp((r == suggestions ? 42 : 52) * scale / 100) * tall), weight);
         int gap = dp(p.getInt("gap", 3));
         lp.setMargins(gap, gap, gap, gap);
         r.addView(v, lp);
@@ -231,7 +305,7 @@ public class Keys extends InputMethodService {
             if (tone == null) tone = new ToneGenerator(AudioManager.STREAM_MUSIC, 50);
             tone.startTone(ToneGenerator.TONE_PROP_BEEP, 40);
         }
-        if (p.getBoolean("vib", true)) getSystemService(Vibrator.class).vibrate(VibrationEffect.createOneShot(20, VibrationEffect.DEFAULT_AMPLITUDE));
+        if (p.getBoolean("vib", true)) getSystemService(Vibrator.class).vibrate(VibrationEffect.createOneShot(fast() ? 8 : 20, VibrationEffect.DEFAULT_AMPLITUDE));
     }
 
     private int dp(int n) { return Config.dp(this, n); }

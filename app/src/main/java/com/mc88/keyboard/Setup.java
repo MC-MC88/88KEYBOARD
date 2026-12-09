@@ -110,6 +110,11 @@ public class Setup extends Activity {
             });
         }
 
+        section(L("Vitesse et boutons", "Speed and buttons", "السرعة والأزرار"));
+        LinearLayout quick = card();
+        toggle(quick, L("Saisie rapide", "Fast typing", "الكتابة السريعة"), null, "fast", false, null);
+        quick.addView(btn(L("Personnaliser les boutons", "Customize buttons", "تخصيص الأزرار"), true, () -> startActivity(new Intent(this, Buttons.class))));
+
         section(L("Son et options", "Sound and options", "الصوت والخيارات"));
         LinearLayout opt = card();
         choices(opt, names(new String[]{"Sans son", "Clic", "Bip"}, new String[]{"Silent", "Click", "Beep"}, new String[]{"صامت", "نقرة", "صفير"}), "son", 1);
@@ -427,7 +432,7 @@ public class Setup extends Activity {
 
         LinearLayout bottom = new LinearLayout(this);
         previewBox.addView(bottom, new LinearLayout.LayoutParams(-1, -2));
-        String[] labels = {"⇧", "🌐", Config.LANGS[editing], ".", "⌫", "⏎"};
+        String[] labels = {"⇧", "🌐", Bottom.SPACE[editing], ".", "⌫", "⏎"};
         float[] weights = {1.8f, 1.1f, 2.8f, 0.9f, 1.4f, 1.4f};
         for (int i = 0; i < 6; i++) {
             if (i == 0 && editing == 3) continue;
